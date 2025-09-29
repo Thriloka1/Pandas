@@ -17,10 +17,20 @@ data={
 }
 df=pd.DataFrame(data,dtype='category')
 
-print(df)
-
-
+# adding category and animal
 df['category']=df['category'].cat.add_categories(['insectivores'])
 df.loc[len(df)]=["bat","insectivores"]
+
+# Re-cast to category (important!)
+df["category"]=df["category"].astype('category')
+
+# force remove
+df["category"] = df["category"].cat.remove_categories(["omnivores"])
+print(df)
+
+# safe remove
+df.loc[df["category"]=='omnivores','category']='herbivores'
+
+df["category"]=df["category"].cat.remove_categories(['omnivores'])
 
 print(df)
